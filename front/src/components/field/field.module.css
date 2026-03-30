@@ -1,0 +1,12 @@
+.field {
+  background-color: rgba(9, 3, 39, 0.842);
+  height: 730px;
+  overflow: hidden;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+}
+
+.field::-webkit-scrollbar {
+  display: none;
+}

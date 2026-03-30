@@ -1,0 +1,29 @@
+.foot {
+  width: 800px;
+  height: 60px;
+  display: flex;
+  flex-direction: row;
+  background-color: rgba(15, 6, 48, 0.945);
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10px;
+  border: 1px solid rgba(21, 3, 87, 0.979);
+  z-index: 2;
+}
+
+.button {
+  width: 40px;
+  height: 40px;
+  background-image: url("/public/pictures/button1.png");
+  background-size: cover;
+  background-color: transparent;
+  border: none;
+}
+
+.button:hover {
+  background-image: url("/public/pictures/button2.png");
+}
+
+.button:active {
+  background-image: url("/public/pictures/button3.png");
+}

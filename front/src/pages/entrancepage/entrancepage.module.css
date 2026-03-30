@@ -1,0 +1,71 @@
+.page {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  border: 2px solid #c084fc;
+  border-radius: 20px;
+  padding: 30px;
+  align-items: center;
+  justify-content: center;
+  background-color: #111111fa;
+  box-shadow: 0 8px 32px rgba(192, 132, 252, 0.5);
+  position: relative;
+}
+
+.h {
+  margin: 10px;
+  color: #d81945cc;
+}
+
+.input {
+  margin: 10px;
+  height: 35px;
+  width: 280px;
+  font-size: 18px;
+  color: #c084fc;
+  background-color: #0c0c0c;
+  border: 2px solid #45105a;
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow:
+    0 0 8px #ce22c5,
+    0 4px 15px rgba(92, 27, 83, 0.76);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.but {
+  position: absolute;
+  bottom: 30px;
+  height: 40px;
+  width: 210px;
+  background: rgba(0, 0, 0, 0.493);
+  border: 1px solid #ff0033;
+  border-radius: 15px;
+  color: #ff1a4f;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow:
+    0 0 8px #ff0033,
+    0 4px 15px rgba(255, 0, 51, 0.4);
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.but:hover {
+  background: #ff0033;
+  color: #000000;
+  box-shadow:
+    0 0 18px #ff0033,
+    0 8px 25px rgba(255, 0, 51, 0.6);
+  border-color: #000000;
+}
+
+.but:active {
+  box-shadow:
+    0 0 5px #ff0033,
+    0 2px 10px rgba(255, 0, 51, 0.5);
+}

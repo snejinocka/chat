@@ -1,0 +1,38 @@
+.mess {
+  background-color: rgba(165, 149, 168, 0.26);
+  margin-top: 30px;
+  margin-left: 30px;
+  border-radius: 5px;
+  max-width: 300px;
+  min-width: 130px;
+  min-height: 60px;
+  padding: 10px;
+  display: flex;
+  height: fit-content;
+  width: fit-content;
+  position: relative;
+}
+
+.text {
+  font-size: 18px;
+  color: rgb(202, 195, 195);
+  margin-top: 14px;
+  margin-bottom: 5px;
+}
+
+.autor {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: rgb(223, 176, 137);
+}
+
+.time {
+  position: absolute;
+  color: rgb(151, 134, 142);
+  font-size: 14px;
+  bottom: 3px;
+  right: 3px;
+}
