@@ -1,10 +1,16 @@
+import { useNavigate } from "react-router-dom"
+import useNameStore from "../../store"
 import style from "./entrancepage.module.css"
 
 const EntrancePage = () => {
+  const setName = useNameStore((state) => state.setName)
+  const navigate = useNavigate()
+
   const click = () => {
     const text = document.getElementById("1").value
     if (text) {
-      console.log(text)
+      setName(text)
+      navigate("/chat")
     }
   }
 

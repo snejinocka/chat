@@ -1,7 +1,15 @@
 import ReactDOM from "react-dom/client"
 import "./global.css"
-import ChatPage from "./pages/chatpage/chatpage"
 import EntrancePage from "./pages/entrancepage/entrancepage"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import ChatPage from "./pages/chatpage/chatpage"
 
 const root = ReactDOM.createRoot(document.getElementById("root"))
-root.render(<EntrancePage />)
+root.render(
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<EntrancePage />} />
+      <Route path="/chat" element={<ChatPage />} />
+    </Routes>
+  </BrowserRouter>,
+)
