@@ -4,11 +4,14 @@ import Footer from "../../components/footer/footer"
 import Header from "../../components/header/header"
 import Message from "../../components/message/message"
 import style from "./chatpage.module.css"
+import useNameStore from "../../store"
+import useMessagesStore from "../../messangesStore"
 
 const ChatPage = () => {
-  const [messages, setMessages] = useState([])
   const [connected, setConnected] = useState(false)
   const socket = useRef()
+  const addMessage = useMessagesStore((state) => state.addMessage)
+  const messages = useMessagesStore((state) => state.messages)
 
   useEffect(() => {
     socket.current = new WebSocket("ws://localhost:5000")
@@ -20,7 +23,7 @@ const ChatPage = () => {
 
     socket.current.onmessage = (event) => {
       const message = JSON.parse(event.data)
-      setMessages((prev) => [...prev, message])
+      addMessage(message)
     }
 
     socket.current.onclose = () => {
@@ -36,6 +39,7 @@ const ChatPage = () => {
     const message = {
       messageText: text,
       time: new Date().getHours() + ":" + new Date().getMinutes(),
+      autor: useNameStore.getState().name,
     }
 
     socket.current.send(JSON.stringify(message))

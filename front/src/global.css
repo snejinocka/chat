@@ -7,6 +7,7 @@
 body {
   width: 100wh;
   height: 100vh;
+  background-image: url("/public/pictures/fon2.jpg");
 }
 
 #root {
