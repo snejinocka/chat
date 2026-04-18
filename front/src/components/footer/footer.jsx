@@ -8,6 +8,8 @@ const Footer = ({ onSend }) => {
 
     if (text && onSend) {
       onSend(text)
+      console.log("vizov")
+
       document.getElementById("input").value = ""
     }
   }

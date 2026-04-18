@@ -6,11 +6,16 @@ const EntrancePage = () => {
   const setName = useNameStore((state) => state.setName)
   const navigate = useNavigate()
 
+  const setCookie = (name, value) => {
+    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}`
+  }
+
   const click = () => {
     const text = document.getElementById("1").value
     if (text) {
       setName(text)
       navigate("/chat")
+      sessionStorage.setItem("username", `${text}`)
     }
   }
 

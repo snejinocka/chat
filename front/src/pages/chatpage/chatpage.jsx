@@ -33,6 +33,12 @@ const ChatPage = () => {
     socket.current.onerror = () => {
       console.log("error")
     }
+
+    return () => {
+      if (socket.current.readyState == WebSocket.OPEN) {
+        socket.current.close()
+      }
+    }
   }, [])
 
   const sendMessage = async (text) => {
