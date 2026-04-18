@@ -1,8 +1,13 @@
 const ws = require("ws");
+const express = require("express");
+const messageRouter = require("./router");
+
+const WEBSOCKETPORT = 5000;
+const HTTPPORT = 6000;
 
 const wss = new ws.Server(
   {
-    port: 5000,
+    port: WEBSOCKETPORT,
   },
   () => console.log("server start on 5000 port"),
 );
@@ -18,6 +23,10 @@ const sending = (message) => {
   wss.clients.forEach((client) => {
     client.send(JSON.stringify(message));
   });
-
-  console.log(wss.clients);
 };
+
+const app = express();
+app.use(express.json());
+app.use("/api", messageRouter);
+
+app.listen(HTTPPORT, () => console.log("http server start"));
