@@ -6,6 +6,7 @@ import Message from "../../components/message/message"
 import style from "./chatpage.module.css"
 import useNameStore from "../../store"
 import useMessagesStore from "../../messangesStore"
+import axios from "axios"
 
 const ChatPage = () => {
   const [connected, setConnected] = useState(false)
@@ -41,13 +42,25 @@ const ChatPage = () => {
     }
   }, [])
 
+  const loadMessageOnDatabase = async (name, message_) => {
+    try {
+      await axios.post("http://localhost:8000/api/message", {
+        username: name,
+        message: message_,
+        date: new Date().toLocaleString("ru-RU"),
+      })
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   const sendMessage = async (text) => {
     const message = {
       messageText: text,
       time: new Date().getHours() + ":" + new Date().getMinutes(),
       autor: useNameStore.getState().name,
     }
-
+    loadMessageOnDatabase(message.autor, message.messageText)
     socket.current.send(JSON.stringify(message))
   }
 
