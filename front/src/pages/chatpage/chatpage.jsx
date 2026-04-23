@@ -13,6 +13,7 @@ const ChatPage = () => {
   const socket = useRef()
   const addMessage = useMessagesStore((state) => state.addMessage)
   const messages = useMessagesStore((state) => state.messages)
+  const loadMessages = useMessagesStore((state) => state.loadMessages)
 
   useEffect(() => {
     socket.current = new WebSocket("ws://localhost:5000")
@@ -20,6 +21,7 @@ const ChatPage = () => {
     socket.current.onopen = () => {
       setConnected(true)
       console.log("подключение установлено")
+      loadMessagesFromDatabase()
     }
 
     socket.current.onmessage = (event) => {
@@ -54,13 +56,28 @@ const ChatPage = () => {
     }
   }
 
+  const loadMessagesFromDatabase = async () => {
+    try {
+      const messages = await (
+        await axios.get("http://localhost:8000/api/messages")
+      ).data
+      console.log(messages)
+      loadMessages(messages)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   const sendMessage = async (text) => {
     const message = {
-      messageText: text,
-      time: new Date().getHours() + ":" + new Date().getMinutes(),
-      autor: useNameStore.getState().name,
+      message: text,
+      message_date: new Date().toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      username: useNameStore.getState().name,
     }
-    loadMessageOnDatabase(message.autor, message.messageText)
+    loadMessageOnDatabase(message.username, message.message)
     socket.current.send(JSON.stringify(message))
   }
 

@@ -16,7 +16,9 @@ class MessagesController {
 
   async getMessageHistory(req, res) {
     try {
-      const messagesArr = await database.query("SELECT * FROM messages");
+      const messagesArr = await database.query(
+        "SELECT id, username, message, TO_CHAR (message_date, 'HH24:MI') AS message_date FROM messages;",
+      );
       res.status(200).json(messagesArr.rows);
     } catch (error) {
       res.status(500).json({ status: "neok" });
